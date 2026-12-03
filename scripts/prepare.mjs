@@ -44,6 +44,8 @@ for (const directory of ["ejercicios", "pruebas", "lecciones"]) {
   await cp(directory, `web/public/${directory}`, { recursive: true });
 }
 await cp("licenses", "web/public/licenses", { recursive: true });
+// Home screen metadata: web/public is generated, so its tracked source lives in web/pwa.
+await cp("web/pwa", "web/public", { recursive: true });
 const fixtures = await readdir("pruebas");
 const allSources = await readdir("ejercicios", { recursive: true, withFileTypes: true });
 const known = new Set(exercises.map((item) => item.path));
