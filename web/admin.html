@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
       content="Administración docente de Aula C: convierte tus documentos en material revisado para enseñar C."
@@ -39,19 +39,46 @@
     </script>
     <link rel="stylesheet" href="/css/aula.css" />
     <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/mobile-nav.css" />
   </head>
-  <body class="admin-page">
+  <body class="admin-page has-mobile-dock">
     <div class="admin-shell">
-      <header class="admin-topbar">
-        <a class="brand" href="/"
+      <header class="admin-topbar mobile-topbar">
+        <a class="brand mobile-topbar-brand" href="/"
           ><span class="brand-mark">C<span>;</span></span
           ><span>Aula C<small>ADMINISTRACIÓN DOCENTE</small></span></a
         >
         <div class="topbar-actions">
-          <button id="theme-toggle" class="theme-toggle-btn" type="button">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            type="button"
+            aria-label="Cambiar tema claro u oscuro"
+          >
             <span id="theme-icon">🌙</span> <span id="theme-text">Oscuro</span>
           </button>
-          <button id="sign-out" class="secondary" type="button" hidden>Cerrar sesión</button>
+          <div class="topbar-more">
+            <button
+              type="button"
+              id="topbar-more-btn"
+              class="topbar-more-btn"
+              aria-label="Menú de navegación"
+              aria-expanded="false"
+              aria-controls="topbar-menu"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+            <div id="topbar-menu" class="topbar-menu">
+              <nav class="topbar-pages" aria-label="Páginas de Aula C">
+                <a class="topbar-menu-link" href="/">Aula C</a>
+                <a class="topbar-menu-link" href="/archivo">Archivo de mentoría PUCP</a>
+                <a class="topbar-menu-link" href="/admin" aria-current="page">Administración docente</a>
+              </nav>
+              <button id="sign-out" class="secondary topbar-menu-action" type="button" hidden>
+                Cerrar sesión
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -184,6 +211,22 @@
         </div>
       </main>
     </div>
+    <nav class="dock" aria-label="Navegación de Aula C">
+      <a class="dock-link" href="/"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3Z" /></svg
+        ><span>Aula</span></a
+      >
+      <a class="dock-link" href="/archivo"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM3 4h18v5H3zM10 13h4" /></svg
+        ><span>Archivo</span></a
+      >
+      <a class="dock-link" href="/admin" aria-current="page"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 9 9-4 9 4-9 4-9-4Zm3.5 2v5c3 2 8 2 11 0v-5M21 9v6" /></svg
+        ><span>Docencia</span></a
+      >
+    </nav>
+    <script type="module" src="/js/mobile-nav.js"></script>
     <script type="module" src="/js/admin.js"></script>
   </body>
 </html>

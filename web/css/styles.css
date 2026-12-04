@@ -93,6 +93,7 @@ body {
 }
 
 .panel {
+  min-width: 0;
   background: var(--paper-card);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -175,6 +176,7 @@ body {
 .study-table {
   width: 100%;
   border-collapse: collapse;
+  overflow-wrap: anywhere;
   font-size: 16px;
 }
 
@@ -328,6 +330,8 @@ code {
 
 /* Prism Overrides */
 pre[class*="language-"] {
+  max-width: 100%;
+  overflow-x: auto;
   border-radius: 8px !important;
   margin: 8px 0 !important;
   padding: 12px !important;

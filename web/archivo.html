@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
       content="Laboratorio de estudio 1INF01 PUCP para Mauricio: ciclos anidados, punteros y algoritmos sin arreglos."
@@ -45,25 +45,56 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="/css/mobile-nav.css" />
   </head>
-  <body>
-    <header class="archivo-header">
-      <div class="archivo-nav-container">
+  <body class="has-mobile-dock">
+    <header class="archivo-header mobile-topbar">
+      <div class="archivo-nav-container mobile-topbar-inner">
         <div class="archivo-brand">
           <a href="/" class="back-to-aula">← Volver al Aula C</a>
           <a href="#inicio" class="archivo-title">1INF01 <span>/ Archivo PUCP</span></a>
         </div>
-        <nav class="archivo-nav">
-          <a href="#mapa">Reglas</a>
-          <a href="#fundamentos">Fundamentos</a>
-          <a href="#punteros">Punteros</a>
-          <a href="#recetario">Recetario</a>
-          <a href="#catalogo">Ejercicios</a>
-          <a href="#quiz">Quiz</a>
-          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema">
+        <a class="topbar-brand" href="/" aria-label="Archivo PUCP, volver a Aula C"
+          ><span class="brand-mark" aria-hidden="true">C<span>;</span></span
+          ><span>Archivo PUCP</span></a
+        >
+        <div class="topbar-actions">
+          <nav class="archivo-nav" aria-label="Secciones del archivo">
+            <a href="#mapa">Reglas</a>
+            <a href="#fundamentos">Fundamentos</a>
+            <a href="#punteros">Punteros</a>
+            <a href="#recetario">Recetario</a>
+            <a href="#catalogo">Ejercicios</a>
+            <a href="#quiz">Quiz</a>
+          </nav>
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            type="button"
+            aria-label="Cambiar tema claro u oscuro"
+          >
             <span id="theme-icon">🌙</span> <span id="theme-text">Oscuro</span>
           </button>
-        </nav>
+          <div class="topbar-more">
+            <button
+              type="button"
+              id="topbar-more-btn"
+              class="topbar-more-btn"
+              aria-label="Menú de navegación"
+              aria-expanded="false"
+              aria-controls="topbar-menu"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+            <div id="topbar-menu" class="topbar-menu">
+              <nav class="topbar-pages" aria-label="Páginas de Aula C">
+                <a class="topbar-menu-link" href="/">Aula C</a>
+                <a class="topbar-menu-link" href="/archivo" aria-current="page">Archivo de mentoría PUCP</a>
+                <a class="topbar-menu-link" href="/admin">Administración docente</a>
+              </nav>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -245,7 +276,7 @@ void calcular_suma_y_producto_digitos(
         num /= 10;
     }
 }</code></pre>
-            <div class="flex gap-2 mt-3">
+            <div class="flex flex-wrap gap-2 mt-3">
               <button id="stack-next" class="button-primary">Siguiente línea</button>
               <button id="stack-reset" class="button-secondary">Reiniciar</button>
             </div>
@@ -300,7 +331,11 @@ void calcular_suma_y_producto_digitos(
               <option>Intermedio</option>
               <option>Avanzado</option>
             </select></label
-          ><input id="search-filter" class="select min-w-56" placeholder="Filtrar por tema o código…" />
+          ><input
+            id="search-filter"
+            class="select w-full min-w-0 sm:w-auto sm:min-w-56"
+            placeholder="Filtrar por tema o código…"
+          />
         </div>
         <div class="grid lg:grid-cols-[280px_1fr] gap-4 mt-4">
           <div id="exercise-list" class="panel p-2.5 max-h-[580px] overflow-auto"></div>
@@ -340,6 +375,32 @@ void calcular_suma_y_producto_digitos(
       </footer>
     </main>
 
+    <nav class="dock" aria-label="Secciones del archivo">
+      <a class="dock-link" href="#mapa" data-dock="mapa" aria-current="location"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg
+        ><span>Reglas</span></a
+      >
+      <a class="dock-link" href="#punteros" data-dock="punteros"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l13 6-6 2-2 6L5 5Z" /></svg
+        ><span>Punteros</span></a
+      >
+      <a class="dock-link" href="#recetario" data-dock="recetario"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 6C9.5 4 7 4 4 5v14c3-1 5.5-1 8 1 2.5-2 5-2 8-1V5c-3-1-5.5-1-8 1Zm0 0v14" /></svg
+        ><span>Recetario</span></a
+      >
+      <a class="dock-link" href="#catalogo" data-dock="catalogo"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11m-16-1 1 1 2-2" /></svg
+        ><span>Ejercicios</span></a
+      >
+      <a class="dock-link" href="#quiz" data-dock="quiz"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+          <path d="m8 12 3 3 5-6" /></svg
+        ><span>Quiz</span></a
+      >
+    </nav>
+    <script type="module" src="/js/mobile-nav.js"></script>
     <script
       crossorigin="anonymous"
       src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"

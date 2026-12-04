@@ -1,5 +1,4 @@
-// Mobile navigation: the header overflow menu and the floating section dock.
-// Both are hidden by CSS above 820 px, where the sidebar keeps the full menu.
+// Mobile navigation is shared by Aula, Archivo and Administración.
 
 const moreButton = document.querySelector("#topbar-more-btn");
 const menu = document.querySelector("#topbar-menu");
@@ -7,7 +6,7 @@ const menu = document.querySelector("#topbar-menu");
 function setMenu(open, focusFirst = false) {
   moreButton.setAttribute("aria-expanded", String(open));
   menu.classList.toggle("open", open);
-  if (open && focusFirst) menu.querySelector("input, a")?.focus();
+  if (open && focusFirst) menu.querySelector("a, input, button:not([hidden])")?.focus();
 }
 
 if (moreButton && menu) {
@@ -23,7 +22,7 @@ if (moreButton && menu) {
     moreButton.focus();
   });
   menu.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenu(false);
+    if (event.target.closest("a, .topbar-menu-action")) setMenu(false);
   });
   window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
     if (event.matches) setMenu(false);
@@ -32,19 +31,20 @@ if (moreButton && menu) {
 
 // The active dock item follows the section that crosses a band near the top third of the screen.
 const dockLinks = new Map(
-  [...document.querySelectorAll(".dock-link")].map((link) => [link.dataset.dock, link]),
+  [...document.querySelectorAll(".dock-link[data-dock]")].map((link) => [link.dataset.dock, link]),
 );
-const sections = [
-  ["ruta", "#ruta"],
+const continuation = new Map([
   ["ruta", ".route-section"],
-  ["laboratorio", "#laboratorio"],
-  ["biblioteca", "#biblioteca"],
-  ["material-docente", "#material-docente"],
-  ["referencias", "#referencias"],
+  ["mapa", "#fundamentos"],
   ["referencias", "main > footer"],
-]
-  .map(([key, selector]) => ({ key, element: document.querySelector(selector) }))
-  .filter((section) => section.element && dockLinks.has(section.key));
+  ["quiz", "main > footer"],
+]);
+const sections = [...dockLinks.keys()].flatMap((key) => {
+  const selector = continuation.get(key);
+  return [document.getElementById(key), selector && document.querySelector(selector)]
+    .filter(Boolean)
+    .map((element) => ({ key, element }));
+});
 
 function setActive(key) {
   for (const [linkKey, link] of dockLinks) {

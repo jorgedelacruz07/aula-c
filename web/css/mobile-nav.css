@@ -1,0 +1,267 @@
+.topbar-brand,
+.topbar-more-btn,
+.topbar-pages,
+.dock {
+  display: none;
+}
+
+.topbar-more,
+.topbar-menu {
+  display: contents;
+}
+
+.archivo-header .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 820px) {
+  html:root {
+    --aula-topbar-height: calc(61px + env(safe-area-inset-top, 0px));
+    scroll-padding-top: calc(var(--aula-topbar-height) + 10px);
+  }
+
+  .has-mobile-dock {
+    --aula-dock-item-height: max(48px, 3rem);
+    --aula-dock-offset: max(8px, env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--aula-dock-item-height) + 14px + var(--aula-dock-offset) + 8px);
+  }
+
+  header.mobile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) max(14px, env(safe-area-inset-right, 0px)) 8px
+      max(14px, env(safe-area-inset-left, 0px));
+    border-bottom: 1px solid #ffffff14;
+    background: var(--navy);
+    color: #f9f9fc;
+  }
+
+  .mobile-topbar .mobile-topbar-inner {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .topbar-left {
+    display: flex;
+    min-width: 0;
+  }
+
+  .topbar-crumb,
+  .mobile-topbar .archivo-brand,
+  .mobile-topbar .archivo-nav,
+  .mobile-topbar-brand small {
+    display: none;
+  }
+
+  .topbar-brand,
+  .mobile-topbar-brand {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    color: #f9f9fc;
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  :is(.topbar-brand, .mobile-topbar-brand) > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-topbar .brand-mark {
+    flex: none;
+    font: 700 28px/1 var(--font-serif);
+  }
+
+  .mobile-topbar .brand-mark span {
+    color: var(--lime);
+  }
+
+  header.mobile-topbar .topbar-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+  }
+
+  .mobile-topbar .theme-toggle-btn,
+  .topbar-more-btn {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #ffffff26;
+    border-radius: 12px;
+    background: #ffffff0d;
+    color: #f9f9fc;
+  }
+
+  .mobile-topbar .theme-toggle-btn:hover,
+  [data-theme="dark"] .mobile-topbar .theme-toggle-btn:hover,
+  .topbar-more-btn:hover,
+  .topbar-more-btn[aria-expanded="true"] {
+    background: #ffffff24;
+  }
+
+  .mobile-topbar #theme-text {
+    display: none;
+  }
+
+  .topbar-more-btn svg,
+  .dock-link svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .topbar-more {
+    display: block;
+  }
+
+  .topbar-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: max(14px, env(safe-area-inset-right, 0px));
+    display: none;
+    width: min(
+      19rem,
+      calc(100% - max(14px, env(safe-area-inset-left, 0px)) - max(14px, env(safe-area-inset-right, 0px)))
+    );
+    max-height: calc(100dvh - var(--aula-topbar-height) - env(safe-area-inset-bottom, 0px) - 12px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper-card);
+    color: var(--ink);
+    box-shadow: 0 12px 28px #0b111933;
+  }
+
+  .topbar-menu.open,
+  .topbar-pages {
+    display: grid;
+    gap: 2px;
+  }
+
+  .topbar-menu .teacher-toggle,
+  .topbar-menu-link,
+  .topbar-menu-action:not([hidden]) {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .topbar-menu .teacher-toggle input {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .topbar-menu .teacher-toggle:hover,
+  .topbar-menu-link:hover,
+  .topbar-menu-link[aria-current="page"] {
+    background: var(--paper-hover);
+  }
+
+  .topbar-menu-link[aria-current="page"] {
+    color: var(--blue);
+  }
+
+  .dock {
+    position: fixed;
+    z-index: 20;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: var(--aula-dock-offset);
+    left: max(12px, env(safe-area-inset-left, 0px));
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
+    max-width: 520px;
+    margin-inline: auto;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--paper-card);
+    background: color-mix(in srgb, var(--paper-card) 95%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 6px 20px #0b11192a;
+  }
+
+  .dock-link {
+    display: flex;
+    min-width: 0;
+    min-height: var(--aula-dock-item-height);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 16px;
+    color: var(--ink-secondary);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .dock-link span {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .dock-link[aria-current] {
+    background: var(--blue-light);
+    background: color-mix(in srgb, var(--blue) 14%, transparent);
+    color: var(--blue);
+  }
+
+  /* The editor and form inputs need the bottom of the screen while typing. */
+  body:has(:is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="file"])):focus) .dock {
+    display: none;
+  }
+}

@@ -43,8 +43,9 @@
     </script>
     <link rel="stylesheet" href="/css/aula.css" />
     <link rel="stylesheet" href="/css/practices.css" />
+    <link rel="stylesheet" href="/css/mobile-nav.css" />
   </head>
-  <body>
+  <body class="has-mobile-dock">
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <aside class="sidebar">
       <a class="brand" href="#ruta"
@@ -68,7 +69,7 @@
       <div class="sidebar-footer"><span class="status-dot"></span> Un laboratorio en tu navegador</div>
     </aside>
     <div class="page">
-      <header class="topbar">
+      <header class="topbar mobile-topbar">
         <div class="topbar-left">
           <a class="topbar-brand" href="#ruta"
             ><span class="brand-mark" aria-hidden="true">C<span>;</span></span
@@ -87,24 +88,23 @@
               type="button"
               id="topbar-more-btn"
               class="topbar-more-btn"
-              aria-label="Más opciones"
+              aria-label="Menú de navegación"
               aria-expanded="false"
               aria-controls="topbar-menu"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="5" cy="12" r="1.8" />
-                <circle cx="12" cy="12" r="1.8" />
-                <circle cx="19" cy="12" r="1.8" />
+                <path d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
             <div id="topbar-menu" class="topbar-menu">
+              <nav class="topbar-pages" aria-label="Páginas de Aula C">
+                <a class="topbar-menu-link" href="/" aria-current="page">Aula C</a>
+                <a class="topbar-menu-link" href="/archivo">Archivo de mentoría PUCP</a>
+                <a class="topbar-menu-link" href="/admin">Administración docente</a>
+              </nav>
               <label class="teacher-toggle" id="teacher-toggle-label">
                 <input id="teacher-mode" type="checkbox" /> Modo docente
               </label>
-              <a class="topbar-menu-link" href="/admin"
-                >Administración docente <span aria-hidden="true">↗</span></a
-              >
-              <a class="topbar-menu-link" href="/archivo">Archivo de mentoría PUCP</a>
             </div>
           </div>
         </div>
