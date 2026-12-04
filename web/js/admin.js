@@ -1,3 +1,5 @@
+import { createDocumentPublisher } from "./admin-publish.js";
+import { createDocumentUploadHandler } from "./admin-upload.js";
 import { initializeApp } from "firebase/app";
 import {
   GoogleAuthProvider,
@@ -12,6 +14,15 @@ import { apiBase, firebaseConfig } from "./firebase-config.js";
 import { adminLibraries, chooseAdminLibrary } from "./admin-library.js";
 
 const ADMIN_EMAIL = "jdelacruzp7@gmail.com";
+const documentStatusLabels = {
+  uploading: "Subiendo",
+  uploaded: "Subido",
+  processing: "Analizando",
+  draft: "Borrador",
+  published: "Publicado",
+  quota: "Cuota agotada",
+  failed: "Revisar error",
+};
 const $ = (selector) => document.querySelector(selector);
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -88,7 +99,7 @@ function renderDocuments() {
       (document) => `
     <button class="document-row" type="button" data-document="${escapeHtml(document.id)}" aria-current="${document.id === currentDocument?.id}">
       <span><strong>${escapeHtml(document.title)}</strong><small>${escapeHtml(document.course || "Sin curso indicado")} · ${new Date(document.createdAt).toLocaleDateString("es-PE")}</small></span>
-      <span class="document-status">${escapeHtml({ uploading: "subiendo", uploaded: "subido", processing: "analizando", draft: "borrador", published: "publicado", quota: "cuota agotada", failed: "revisar error" }[document.status] || document.status || "subido")}</span>
+      <span class="document-status">${escapeHtml(documentStatusLabels[document.status] || document.status || "subido")}</span>
     </button>`,
     )
     .join("");
@@ -114,12 +125,17 @@ function renderDraft(draft) {
     const counts = document.createElement("p");
     counts.textContent = `${draft.lessons?.length || 0} lecciones · ${draft.exercises?.length || 0} ejercicios · páginas citadas: ${sourcePages.length ? sourcePages.join(", ") : "revisar referencias"}`;
     summary.append(intro, counts);
-    for (const lesson of (draft.lessons || []).slice(0, 4)) {
+    if (typeof draft.coverage?.summary === "string") {
+      const coverage = document.createElement("p");
+      coverage.textContent = draft.coverage.summary;
+      summary.append(coverage);
+    }
+    for (const lesson of draft.lessons || []) {
       const row = document.createElement("p");
       row.textContent = `Lección: ${lesson.title} · ${lesson.level} · ${lesson.topic}`;
       summary.append(row);
     }
-    for (const exercise of (draft.exercises || []).slice(0, 4)) {
+    for (const exercise of draft.exercises || []) {
       const row = document.createElement("p");
       row.textContent = `Ejercicio: ${exercise.title} · ${exercise.everyday}`;
       summary.append(row);
@@ -129,7 +145,8 @@ function renderDraft(draft) {
   $("#save-draft").disabled = !enabled;
   $("#publish-draft").disabled = !enabled;
   $("#delete-document").hidden = !currentDocument;
-  $("#review-status").textContent = currentDocument?.status || "Sin borrador";
+  $("#review-status").textContent =
+    documentStatusLabels[currentDocument?.status] || currentDocument?.status || "Sin borrador";
   $("#reanalyze-document").hidden =
     !currentDocument || !["uploaded", "failed", "quota"].includes(currentDocument.status);
 }
@@ -144,6 +161,7 @@ async function refreshDocuments() {
 
 async function selectDocument(id) {
   const library = activeLibrary;
+  status($("#upload-status"), "");
   status($("#review-message"), "Cargando documento…");
   try {
     const result = await request(`/admin/documents/${encodeURIComponent(id)}`);
@@ -162,11 +180,16 @@ async function selectDocument(id) {
 }
 
 async function prepareDocument(metadata) {
+  const selectionAtStart = currentDocument;
   status(
     $("#review-message"),
     "Gemini está leyendo el documento y preparando propuestas… Puede tardar un par de minutos.",
   );
   const result = await request(`/admin/documents/${metadata.id}/analyze`, { method: "POST", body: "{}" });
+  if (currentDocument !== selectionAtStart && currentDocument?.id !== metadata.id) {
+    await refreshDocuments();
+    return;
+  }
   currentDocument = result.document;
   renderDraft(result.draft);
   $("#review-title").textContent = currentDocument.title;
@@ -241,73 +264,41 @@ $("#reanalyze-document").addEventListener("click", async () => {
   }
 });
 
-$("#upload-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const file = form.get("file");
-  const title = String(form.get("title") || "").trim();
-  const button = event.currentTarget.querySelector("button[type=submit]");
-  const extension = file instanceof File ? file.name.toLowerCase().slice(file.name.lastIndexOf(".")) : "";
-  const contentType = {
-    ".pdf": "application/pdf",
-    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    ".txt": "text/plain",
-    ".md": "text/markdown",
-  }[extension];
-  if (!(file instanceof File) || !contentType) {
-    status($("#upload-status"), "Selecciona un PDF, DOCX, TXT o Markdown (.md).", "error");
-    return;
-  }
-  if (!file.size || file.size > 25 * 1024 * 1024) {
-    status($("#upload-status"), "El PDF debe pesar como máximo 25 MB.", "error");
-    return;
-  }
-  button.disabled = true;
-  try {
-    status($("#upload-status"), "Preparando una subida privada y temporal…");
-    const id = crypto.randomUUID();
-    await request(`/admin/documents/${id}/upload`, {
-      method: "POST",
-      body: JSON.stringify({
-        title,
-        fileName: file.name,
-        contentType,
-        size: file.size,
-        course: form.get("course"),
-        semester: form.get("semester"),
-        level: form.get("level"),
-      }),
-    });
-    await request(`/admin/documents/${id}/source`, {
-      method: "PUT",
-      headers: { "Content-Type": contentType },
-      body: file,
-    });
-    status($("#upload-status"), "Documento privado recibido. Preparando el borrador…");
-    await prepareDocument({ id, title });
-    status($("#upload-status"), `“${title}” ya está listo para revisión.`, "success");
-    event.currentTarget.reset();
-  } catch (error) {
-    status($("#upload-status"), error.message, "error");
-    status($("#review-message"), error.message, "error");
-    await refreshDocuments().catch(() => {});
-  } finally {
-    button.disabled = false;
-  }
-});
+$("#upload-form").addEventListener(
+  "submit",
+  createDocumentUploadHandler({
+    request,
+    prepareDocument,
+    refreshDocuments,
+    uploadStatus: (message, kind) => status($("#upload-status"), message, kind),
+    reviewStatus: (message, kind) => status($("#review-message"), message, kind),
+  }),
+);
 
 $("#save-draft").addEventListener("click", async () => {
   if (!currentDocument) return;
+  const documentId = currentDocument.id;
+  const draftText = $("#draft-json").value;
+  status($("#review-message"), "Guardando borrador…");
   try {
-    const draft = JSON.parse($("#draft-json").value);
-    const result = await request(`/admin/documents/${currentDocument.id}/draft`, {
+    const draft = JSON.parse(draftText);
+    const result = await request(`/admin/documents/${encodeURIComponent(documentId)}/draft`, {
       method: "PUT",
       body: JSON.stringify(draft),
     });
+    if (currentDocument?.id !== documentId) return;
     currentDocument = result.document;
-    renderDraft(result.draft);
+    const editedDuringSave = $("#draft-json").value !== draftText;
+    if (!editedDuringSave) renderDraft(result.draft);
+    const displayedText = $("#draft-json").value;
     await refreshDocuments();
-    status($("#review-message"), "Cambios guardados en el borrador privado.", "success");
+    status(
+      $("#review-message"),
+      !editedDuringSave && $("#draft-json").value === displayedText
+        ? "Cambios guardados en el borrador privado."
+        : "Borrador guardado; tienes cambios nuevos pendientes de guardar.",
+      "success",
+    );
   } catch (error) {
     status(
       $("#review-message"),
@@ -319,36 +310,25 @@ $("#save-draft").addEventListener("click", async () => {
   }
 });
 
-$("#publish-draft").addEventListener("click", async () => {
-  if (!currentDocument) return;
-  try {
-    const draft = JSON.parse($("#draft-json").value);
-    await request(`/admin/documents/${currentDocument.id}/draft`, {
-      method: "PUT",
-      body: JSON.stringify(draft),
-    });
-    if (
-      !window.confirm(
-        "¿Ya verificaste la precisión, los ejemplos y las páginas citadas? El material aparecerá en el aula pública.",
-      )
-    )
-      return;
-    const result = await request(`/admin/documents/${currentDocument.id}/publish`, {
-      method: "POST",
-      body: JSON.stringify({ confirm: true }),
-    });
-    currentDocument = result.document;
-    $("#review-status").textContent = currentDocument.status;
-    await refreshDocuments();
-    status($("#review-message"), "Material publicado en Aula C.", "success");
-  } catch (error) {
-    status(
-      $("#review-message"),
-      error instanceof SyntaxError ? "El borrador no es JSON válido." : error.message,
-      "error",
-    );
-  }
-});
+$("#publish-draft").addEventListener(
+  "click",
+  createDocumentPublisher({
+    getDocument: () => currentDocument,
+    getDraftText: () => $("#draft-json").value,
+    request,
+    confirmReview: (message) => window.confirm(message),
+    onPublished: (result) => {
+      currentDocument = result.document;
+      $("#review-status").textContent = "Publicado";
+      status($("#upload-status"), "");
+    },
+    refreshDocuments,
+    reviewStatus: (message, kind) => status($("#review-message"), message, kind),
+    setBusy: (value) => {
+      $("#publish-draft").disabled = value || !$("#draft-json").value.trim();
+    },
+  }),
+);
 
 $("#delete-document").addEventListener("click", async () => {
   if (

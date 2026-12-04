@@ -1,6 +1,6 @@
 # Aula C · Aprende, experimenta, enseña
 
-Guía interactiva y cuaderno de cátedra para dominar el lenguaje C y preparar clases universitarias (orientada a referencias de PUCP, UNI y UNMSM): **14 lecciones comentadas**, **42 prácticas progresivas con 165 casos de referencia**, **26 ejercicios del archivo**, **Modo Docente**, laboratorio WebAssembly y un flujo privado para convertir documentos en material de enseñanza revisado.
+Guía interactiva y cuaderno de cátedra para dominar el lenguaje C y preparar clases universitarias (orientada a referencias de PUCP, UNI y UNMSM): **16 lecciones comentadas**, **48 prácticas progresivas con 213 casos de referencia**, **26 ejercicios del archivo**, **Modo Docente**, laboratorio WebAssembly y un flujo privado para convertir documentos en material de enseñanza revisado.
 
 ---
 
@@ -36,6 +36,8 @@ Guía interactiva y cuaderno de cátedra para dominar el lenguaje C y preparar c
    - Si Gemini corta su respuesta, el API vuelve a intentarlo una vez con una selección más compacta. Los errores de cuota, conexión o tiempo se distinguen y el original sigue disponible para reanalizar.
    - La administración local abre por defecto la **Biblioteca principal**, compartida con producción y con los documentos incorporados por el asistente.
    - El selector **Pruebas locales** usa el prefijo `dev/`; sus archivos se eliminan tras 7 días.
+
+El [taller final 2026-2](docs/TALLER-FINAL-2026-2.md) añade dos módulos y seis prácticas, con cobertura revisada de las páginas docentes 1–9 y 54 casos entre ejemplos y prácticas. La subida captura el formulario antes de esperar al API; la publicación conserva el documento y borrador revisados, bloquea duplicados y distingue errores de refresco de una publicación ya guardada.
 
 La biblioteca y su progresión temática se registran en [Fuentes docentes incorporadas](docs/FUENTES-DOCENTES.md). Los materiales derivados conservan preguntas, rúbricas y explicaciones propias de símbolos cuando se llevan al laboratorio.
 
@@ -76,7 +78,7 @@ El comando guarda credenciales solo en `~/.config/aula-c/gcloud/`; no modifica e
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run dev`       | Prepara contenido; inicia web `127.0.0.1:5183` y API `127.0.0.1:5184` usando Doppler y GCS                                                    |
 | `npm run format`    | Formatea API, web, scripts y documentación con Prettier; conserva las fuentes C originales                                                    |
-| `npm run quick`     | Comprueba formato, pruebas de integración, lecciones, 165 casos de las prácticas y 52 casos del archivo; construye la web y revisa whitespace |
+| `npm run quick`     | Comprueba formato, pruebas de integración, lecciones, 213 casos de las prácticas y 52 casos del archivo; construye la web y revisa whitespace |
 | `npm run quick:fix` | Variante mutante de `quick`: aplica Prettier (`npm run format`) y luego pruebas, build y whitespace                                           |
 | `npm run test:c`    | Controles académicos existentes: `make verify anidados test_anidados`                                                                         |
 | `npm run build`     | Genera `dist/` para Hosting; para producción usa la URL de API `VITE_AULA_API_URL`                                                            |
@@ -96,11 +98,13 @@ El comando guarda credenciales solo en `~/.config/aula-c/gcloud/`; no modifica e
 7. **Punteros y referencias**: Cajero con dos resultados simultáneos (direcciones de memoria con `&`, desreferenciación con `*`).
 8. **Arreglos y límites**: Registro de temperaturas (memoria contigua, indexación `0` a `n-1`, prevención de desbordamiento).
 9. **Cadenas de texto**: Credencial y saludo con terminador nulo (arreglo de `char`, centinela `\0`, lectura segura con `fgets`).
-10. **Recursión**: Cuenta regresiva y cálculo factorial (caso base obligatorio, caso inductivo, pila de llamadas).
-11. **Memoria dinámica**: Planilla de tamaño a pedido (`malloc`, `free`, prevención de fugas de memoria).
-12. **Estructuras (struct)**: Ficha de estudiante (agrupamiento de datos, acceso con punto `.` y con flecha `->`).
-13. **Archivos y E/S**: Guardar historial en disco (flujos `FILE *`, `fopen`, `fclose`, persistencia y `rewind`).
-14. **Listas enlazadas**: Fila de atención bancaria (nodos auto-referenciados, puntero `siguiente`, centinela `NULL`).
+10. **Auditoría de viajes**: Ciclos unidad/periodo/evento, centinelas, estado anterior, acumuladores y mínimos.
+11. **Auditoría modular de lotes**: Validadores, fórmulas por régimen y múltiples salidas mediante punteros.
+12. **Recursión**: Cuenta regresiva y cálculo factorial (caso base obligatorio, caso inductivo, pila de llamadas).
+13. **Memoria dinámica**: Planilla de tamaño a pedido (`malloc`, `free`, prevención de fugas de memoria).
+14. **Estructuras (struct)**: Ficha de estudiante (agrupamiento de datos, acceso con punto `.` y con flecha `->`).
+15. **Archivos y E/S**: Guardar historial en disco (flujos `FILE *`, `fopen`, `fclose`, persistencia y `rewind`).
+16. **Listas enlazadas**: Fila de atención bancaria (nodos auto-referenciados, puntero `siguiente`, centinela `NULL`).
 
 ---
 

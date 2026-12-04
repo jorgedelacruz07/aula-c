@@ -16,7 +16,7 @@ Los tramos 1–6 tienen ejemplos ejecutables introductorios. El estudio sistemá
 
 ## Tres prácticas por tema
 
-El laboratorio incorpora [42 prácticas y su catálogo](PRACTICAS.md), con tres etapas por cada una de las 14 lecciones. **Inicio** desarrolla una idea con una solución breve; **Aplicación** muestra cómo adaptarla a otro problema; **Reto** integra decisiones o recorridos y exige justificar límites. Las etapas expresan dificultad dentro del tema, separada del nivel de contenidos.
+El laboratorio incorpora [48 prácticas y su catálogo](PRACTICAS.md), con tres etapas por cada una de las 16 lecciones. **Inicio** desarrolla una idea con una solución breve; **Aplicación** muestra cómo adaptarla a otro problema; **Reto** integra decisiones o recorridos y exige justificar límites. Las etapas expresan dificultad dentro del tema, separada del nivel de contenidos.
 
 Aula C presenta el ejercicio resuelto para explicar entrada, salida, algoritmo, símbolos y una traza. Después pide al alumno reconstruirlo en su propia laptop y resolver una variante sin copiar la referencia. La ejecución web permite hacer demostraciones; las plantillas quedan como una alternativa opcional de preparación docente. Las preguntas, errores frecuentes y pizarra del Modo Docente cambian con la práctica. El progreso de prácticas es independiente del de los ejemplos.
 

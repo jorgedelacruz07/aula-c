@@ -105,3 +105,11 @@
 - `scripts/deploy-api.mjs`: árbol limpio, digest `@sha256`, candidato `--no-traffic --tag=candidate` con health antes de mover tráfico, min 0 / max 1 / CPU throttling, limpieza de Artifact Registry en dry-run y sincronización de secretos solo con `--sync-secret`.
 - API: `listenHost` loopback fuera de producción, CORS por origen exacto validado al arrancar, `/api/health` solo de liveness; guard de red de pruebas (solo loopback). `npm run quick` es no mutante; `quick:fix` aplica formato.
 - Skill `.agents/skills/aulac-exercise-author/SKILL.md`.
+
+## 2026-12-04 · FIX/CONTENT · Administración y taller final
+
+- Autorización: corregir errores del PDF subido, integrar sus conocimientos y publicar código validado mediante commit/push master y deploy prod.
+- Corregidos el formulario async y la publicación con snapshot, bloqueo de duplicados, conservación de datos ante error y mensajes de resultado persistido. Proyección offline de documento revisado desde C canónico; no requiere más llamadas IA.
+- Dos módulos y seis prácticas nuevas:16 lecciones,48 prácticas,213 casos. Cobertura pp.1–9 de10; página10 fecha. Ocho programas y54 casos nuevos pasaron nativo yWASI.
+- Gate final `npm run quick` exit0,59/59 pruebas,213 casos de prácticas,52 del archivo ybuild. Revisión independiente por otro proveedor: hallazgo de fórmulas omitidas en proyección corregido y comprobado. Sin cambios API/auth/runner/deps/infra.
+- Documento original GCS y adjunto coinciden por SHA-256. La publicación del borrador revisado será acotada al nuevo documento y preservará las ocho fuentes anteriores; despliegue web pendiente al registrar esta entrada.

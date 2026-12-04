@@ -1,5 +1,14 @@
 # Handoff · Aula C
 
+## Taller final y administración · 2026-12-04 · validado para publicar
+
+- Solicitud expresa: corregir los errores de subida/publicación del PDF del taller final, incorporar todo su conocimiento y hacer commit/push a master y deploy tras validar.
+- Causa: `event.currentTarget.reset()` después de `await` usaba un evento cuyo currentTarget ya era null. `admin-upload.js` captura el formulario y bloquea duplicados. `admin-publish.js` fija documento/texto revisados, comprueba cambios de selección, confirma y distingue publicación persistida de fallos de refresco. Regresiones de éxito/error/cancelación/selección pasan.
+- Original existente verificado por SHA-256 contra el adjunto: 303052 bytes, `550bb0db008750ed2c89dfe95e10c6b102b80ba4bef61611c107a5d861f3c317`. No se necesita resubir. Su borrador automático era una selección de 2 lecciones/2 ejercicios; la curation revisada proyecta 2 lecciones/6 ejercicios desde C canónico, con cobertura de pp.1–9 (p.10 solo fecha).
+- Currículo: 16 lecciones, 48 prácticas y 213 casos de prácticas. Nuevos módulos `15-auditoria` y `16-auditoria-modular` después de cadenas; preservan IDs anteriores. Ocho C nuevos, 54 casos (6 guiados +48 de prácticas). Fórmulas, reglas, matices y cobertura en `docs/TALLER-FINAL-2026-2.md`.
+- Verificación: suites nativas targeted 7/7; UI/DTO 12/12; navegador WASI real 54/54 para los ocho programas. `npm run quick` en Mini exit 0 con 59/59 pruebas, 213 casos de prácticas, 52 del archivo y build. Revisión cruzada Claude de política/seguridad/simplificación/rendimiento sin defectos de cálculo/seguridad; hallazgo de explicación omitida en proyección corregido y cubierto por regresión. Su ejecución del gate encontró EPERM al abrir loopback en el sandbox; el gate completo posterior se ejecutó correctamente desde el executor autorizado de esta sesión.
+- Sin cambios a API, auth, runner, dependencias o infraestructura. El despliegue corresponde a `npm run deploy -- --web-only`. Pendiente aplicar el borrador revisado solo al documento nuevo con controles de generación y respaldo privado; los ocho documentos anteriores y el PDF original se conservan.
+
 ## Publicación de ejercicios resueltos · 2026-11-14
 
 - Autorización expresa: «haz commit, push a master y deploy a prod».

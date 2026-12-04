@@ -2,7 +2,7 @@
 
 Registro de incorporación del **2026-11-14**. Los PDF originales se conservan privados en la biblioteca de Aula C. Los recursos derivados quedan como borradores en `/admin`; el aula pública utiliza únicamente el material que el docente revisa y publica.
 
-Además, el laboratorio incluye **42 prácticas originales de Aula C con 165 casos ejecutados**, descritas en [Prácticas progresivas](PRACTICAS.md). Este contenido versionado desarrolla los temas de las guías y referencias universitarias; es independiente de los borradores privados generados por IA y de sus 64 casos propuestos. Incorporar estas prácticas no publica los PDF ni aprueba sus borradores.
+Además, el laboratorio incluye **48 prácticas originales de Aula C con 213 casos ejecutados**, descritas en [Prácticas progresivas](PRACTICAS.md). Este contenido versionado desarrolla los temas de las guías y referencias universitarias; es independiente de los borradores privados generados por IA y de sus 64 casos propuestos. Incorporar estas prácticas no publica los PDF ni aprueba sus borradores.
 
 ## Nuevas fuentes de 1INF01 · PUCP · 2026-2
 
@@ -41,3 +41,11 @@ Se completó la guía de clase que faltaba en algunos recursos y se verificaron 
 Los 64 casos son propuestas del material derivado, no resultados de ejecución verificados. Antes de publicar corresponde comprobar las fórmulas, el retorno de scanf, los rangos, el desbordamiento y la salida exacta. En el taller de Tribonacci debe revisarse especialmente si el filtro de pares/impares se refiere al valor del término o a su posición.
 
 Los PDF, sus borradores completos y sus identificadores internos no forman parte del repositorio. El comportamiento del análisis y la publicación se documenta en [la arquitectura](ARQUITECTURA.md#ingesta-y-publicación-de-documentos).
+
+## Taller final incorporado · 2026-12-04
+
+Novena fuente: **1INF01_01_Taller_Final_Propuesta_Solucion_2026_2.pdf**, 10 páginas. El original de GCS coincide con el adjunto. La biblioteca reúne nueve fuentes y 408 páginas; la fecha y alcance de los recuentos anteriores se conservan como evidencia histórica.
+
+La revisión completa produce dos módulos intermedios y seis ejercicios propios, con 54 casos (6 guiados y 48 de prácticas). El currículo tiene 16 lecciones y 48 prácticas con 213 casos. La página 10 solo contiene la fecha; las páginas 1–9 quedan vinculadas a validación, ciclos anidados, centinelas, fórmulas, estado, consolidación, mínimos, alertas y modularidad con punteros. [Cobertura, fórmulas y matices](TALLER-FINAL-2026-2.md).
+
+La proyección revisada sustituye únicamente el borrador representativo de este documento y se publica después de validarla. Las fuentes anteriores y sus casos propuestos mantienen su revisión pendiente. El PDF permanece privado.

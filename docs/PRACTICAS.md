@@ -1,6 +1,6 @@
 # Prácticas progresivas de Aula C
 
-El laboratorio ofrece **42 prácticas originales**, tres por cada una de las 14 lecciones: 15 de contenidos básicos, 12 intermedias y 15 avanzadas. Sus **165 casos de referencia** se comprueban contra las soluciones C17. Se suman a los 26 programas del archivo, sin modificar sus restricciones académicas.
+El laboratorio ofrece **48 prácticas originales**, tres por cada una de las 16 lecciones: 15 de contenidos básicos, 18 intermedias y 15 avanzadas. Sus **213 casos de referencia** se comprueban contra las soluciones C17. Se suman a los 26 programas del archivo, sin modificar sus restricciones académicas.
 
 ## Cómo trabajar cada tema
 
@@ -22,22 +22,26 @@ La plantilla incompleta se conserva como alternativa opcional. Sus borradores ma
 
 ## Catálogo
 
-| Tema                             | Nivel del contenido | Inicio                                   | Aplicación                               | Reto                                    |
-| -------------------------------- | ------------------- | ---------------------------------------- | ---------------------------------------- | --------------------------------------- |
-| Tu primer programa               | Básico              | Un cartel para el laboratorio            | Una cita en una pantalla                 | Una boleta alineada                     |
-| Variables y división entera      | Básico              | Repartir 73 fichas entre 6 equipos       | Convertir 7384 segundos                  | Un promedio que conserva decimales      |
-| Leer y validar datos             | Básico              | Registrar una temperatura                | Medir una variación de nivel             | Empacar unidades con divisor válido     |
-| Decidir con condiciones          | Básico              | Tarifa de una exposición                 | Costo de envío por tramos                | ¿Se abre el 29 de febrero?              |
-| Sumatoria con un invariante      | Básico              | Sumar áreas de baldosas                  | Una colecta que termina con -1           | Un plano de asientos                    |
-| Dividir el problema en funciones | Intermedio          | Un marco hecho por una función           | Sincronizar dos señales                  | Contar identificadores primos           |
-| Direcciones y punteros           | Intermedio          | Intercambiar dos casilleros              | Dos resultados de una división           | Obtener mínimo y máximo por dirección   |
-| Arreglos, índices y límites      | Intermedio          | La lectura más alta de un sensor         | Buscar un código ordenado                | Consumo por aula y turno                |
-| Texto y el terminador nulo       | Intermedio          | Medir un mensaje de atención             | Vocales en un aviso                      | Contar palabras en una cola de atención |
-| Recursión y pila de llamadas     | Avanzado            | Auditar la suma de dígitos               | Potencias con menos llamadas             | Un código que se lee al revés           |
-| Reservar y liberar memoria       | Avanzado            | Un lote de mediciones de tamaño variable | Contar categorías con calloc             | Una lista de aportes que crece          |
-| Modelar datos con struct         | Avanzado            | Recorrer cuadras entre dos puntos        | Elegir una postulación                   | Atender un pedido de almacén            |
-| Archivos y errores de E/S        | Avanzado            | Guardar y recuperar una lectura          | Un reporte leído hasta el fin de archivo | Conciliar un archivo de ventas          |
-| Una primera lista enlazada       | Avanzado            | Apilar tarjetas al inicio                | Respetar el orden de una fila            | Retirar todos los turnos cancelados     |
+| Tema                                    | Nivel del contenido | Inicio                                   | Aplicación                                | Reto                                     |
+| --------------------------------------- | ------------------- | ---------------------------------------- | ----------------------------------------- | ---------------------------------------- |
+| Tu primer programa                      | Básico              | Un cartel para el laboratorio            | Una cita en una pantalla                  | Una boleta alineada                      |
+| Variables y división entera             | Básico              | Repartir 73 fichas entre 6 equipos       | Convertir 7384 segundos                   | Un promedio que conserva decimales       |
+| Leer y validar datos                    | Básico              | Registrar una temperatura                | Medir una variación de nivel              | Empacar unidades con divisor válido      |
+| Decidir con condiciones                 | Básico              | Tarifa de una exposición                 | Costo de envío por tramos                 | ¿Se abre el 29 de febrero?               |
+| Sumatoria con un invariante             | Básico              | Sumar áreas de baldosas                  | Una colecta que termina con -1            | Un plano de asientos                     |
+| Dividir el problema en funciones        | Intermedio          | Un marco hecho por una función           | Sincronizar dos señales                   | Contar identificadores primos            |
+| Direcciones y punteros                  | Intermedio          | Intercambiar dos casilleros              | Dos resultados de una división            | Obtener mínimo y máximo por dirección    |
+| Arreglos, índices y límites             | Intermedio          | La lectura más alta de un sensor         | Buscar un código ordenado                 | Consumo por aula y turno                 |
+| Texto y el terminador nulo              | Intermedio          | Medir un mensaje de atención             | Vocales en un aviso                       | Contar palabras en una cola de atención  |
+| Auditar viajes con ciclos anidados      | Intermedio          | Inspeccionar un desplazamiento de prueba | Reiniciar una bitácora por franja         | Consolidar una inspección de cabinas     |
+| Auditar lotes con módulos y referencias | Intermedio          | Probar dos contratos de aceptación       | Actualizar tres resultados de una cocción | Consolidar una auditoría térmica modular |
+| Recursión y pila de llamadas            | Avanzado            | Auditar la suma de dígitos               | Potencias con menos llamadas              | Un código que se lee al revés            |
+| Reservar y liberar memoria              | Avanzado            | Un lote de mediciones de tamaño variable | Contar categorías con calloc              | Una lista de aportes que crece           |
+| Modelar datos con struct                | Avanzado            | Recorrer cuadras entre dos puntos        | Elegir una postulación                    | Atender un pedido de almacén             |
+| Archivos y errores de E/S               | Avanzado            | Guardar y recuperar una lectura          | Un reporte leído hasta el fin de archivo  | Conciliar un archivo de ventas           |
+| Una primera lista enlazada              | Avanzado            | Apilar tarjetas al inicio                | Respetar el orden de una fila             | Retirar todos los turnos cancelados      |
+
+El [taller final 2026-2](TALLER-FINAL-2026-2.md) incorpora las páginas docentes 1–9 con dos módulos y seis prácticas; los nuevos casos comprueban ambos oráculos numéricos, fronteras, reinicios, omisiones, empates, mínimos y clamps.
 
 ## Correspondencia temática con el material
 

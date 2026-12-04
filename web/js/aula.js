@@ -2,7 +2,7 @@ import { lessons } from "./curriculum.js";
 import { symbols, passes, escapeHtml as esc } from "./learning.js";
 import { CRunner } from "./runner.js";
 import { apiBase } from "./firebase-config.js";
-import { materialLabItem, fetchPublishedMaterials } from "./materials.js";
+import { materialLabItem, fetchPublishedMaterials, findMaterialResource } from "./materials.js";
 import { practices, practiceLabItem } from "./practices.js";
 import { createPracticeBrowser, practiceTaskMarkup, bindPracticeTask } from "./practice-ui.js";
 
@@ -26,6 +26,7 @@ let selected = null,
   actionVersion = 0;
 
 const practiceItems = practices.map((practice) => practiceLabItem(practice));
+const lessonPositions = new Map(lessons.map((lesson, index) => [lesson.id, index]));
 const practiceBrowser = createPracticeBrowser($("#practice-browser"), {
   items: practiceItems,
   lessons,
@@ -179,7 +180,7 @@ function renderLessons() {
               const isSelected = (selected?.lessonId || selected?.id) === item.id;
               const isChecked = Boolean(state.checked[item.path]);
               const hasDraft = Boolean(state.drafts[item.path]) && !isChecked;
-              const stepNum = item.id.slice(0, 2);
+              const stepNum = String(lessonPositions.get(item.id) + 1).padStart(2, "0");
               return `<button type="button" class="lesson-button ${isSelected ? "active" : ""} ${isChecked ? "verified" : ""}" data-lesson="${item.id}" aria-pressed="${isSelected}">
                 <span class="lesson-step-badge ${isChecked ? "done" : ""}">${isChecked ? "✓" : stepNum}</span>
                 <div class="lesson-button-body">
@@ -213,7 +214,7 @@ function renderLessons() {
         .join("")
     : `<div class="lesson-empty-state">
         <p class="empty">No hay lecciones con estos filtros.</p>
-        <button type="button" class="secondary reset-lessons-btn" id="reset-lesson-filters">Ver las 14 lecciones</button>
+        <button type="button" class="secondary reset-lessons-btn" id="reset-lesson-filters">Ver las ${lessons.length} lecciones</button>
       </div>`;
 
   const list = $("#lesson-list");
@@ -251,7 +252,7 @@ function theory(item) {
   practiceBrowser.render(item);
   const isLesson = !!item.concept;
   const teacherActive = $("#teacher-mode").checked;
-  const lessonIndex = lessons.findIndex((l) => l.id === item.id);
+  const lessonIndex = lessonPositions.get(item.id) ?? -1;
   const prevLesson = lessonIndex > 0 ? lessons[lessonIndex - 1] : null;
   const nextLesson = lessonIndex >= 0 && lessonIndex < lessons.length - 1 ? lessons[lessonIndex + 1] : null;
   const isVerified = Boolean(state.checked[item.path]);
@@ -263,7 +264,7 @@ function theory(item) {
   $("#lesson-content").innerHTML = `
     <div class="lesson-header-bar">
       <div class="lesson-meta">
-        ${lessonIndex >= 0 ? `<span class="lesson-step-chip">LECCIÓN ${String(lessonIndex + 1).padStart(2, "0")} DE ${lessons.length}</span>` : `<span class="lesson-step-chip">${item.lessonId ? `${item.practiceMode === "template" ? "PLANTILLA" : "EJERCICIO RESUELTO"} · ${esc(item.difficulty)}` : "EJERCICIO DE CATÁLOGO"}</span>`}
+        ${lessonIndex >= 0 ? `<span class="lesson-step-chip">LECCIÓN ${String(lessonIndex + 1).padStart(2, "0")} DE ${lessons.length}</span>` : `<span class="lesson-step-chip">${item.lessonId ? `${item.practiceMode === "template" ? "PLANTILLA" : "EJERCICIO RESUELTO"} · ${esc(item.difficulty)}` : item.resourceType === "lesson" ? "LECCIÓN DEL DOCUMENTO" : item.resourceType === "exercise" ? "EJERCICIO RESUELTO DEL DOCUMENTO" : "EJERCICIO DE CATÁLOGO"}</span>`}
         <span class="badge-level level-${esc(levelSlug)}">${esc(item.level)}</span>
         <span class="lesson-meta-topic">${esc(item.topic || (item.stage === "Anidados" ? "Ciclos anidados" : "Algoritmos numéricos"))}</span>
         <span class="lesson-meta-duration">${isLesson ? `⏱ ${item.minutes} min` : `Perfil ${esc(item.stage)}`}</span>
@@ -281,6 +282,20 @@ function theory(item) {
       }
     </div>
     <h3>${esc(item.title)}</h3>
+    ${item.sourceTitle ? `<p class="practice-origin">Fuente de los conceptos: ${esc(item.sourceTitle)} · páginas PDF ${esc((item.sourcePages || []).join(", "))}. Desarrollo y casos propios de Aula C.</p>` : ""}
+    ${
+      item.prerequisites?.length
+        ? `<p class="practice-origin">Antes de este módulo: ${item.prerequisites
+            .map((id) => {
+              const lesson = lessons.find((entry) => entry.id === id);
+              return lesson
+                ? `<a href="?leccion=${encodeURIComponent(id)}#laboratorio">${esc(lesson.title)}</a>`
+                : "";
+            })
+            .filter(Boolean)
+            .join(" · ")}</p>`
+        : ""
+    }
     ${item.everyday && !item.lessonId ? `<p class="everyday-hint">${esc(item.everyday)}</p>` : ""}
     <p class="lesson-concept">${esc(item.concept || "Lee el encabezado y los contratos de las funciones. Predice la salida, selecciona un caso disponible y compara tu razonamiento con la ejecución.")}</p>
     ${practiceTaskMarkup(item)}
@@ -806,12 +821,16 @@ try {
 }
 
 const requested = new URLSearchParams(location.search).get("leccion") || state.last;
-await load(
+const initialItem =
   lessons.find((item) => item.id === requested) ||
-    practiceItems.find((item) => item.id === requested) ||
-    catalog.find((item) => item.id === requested) ||
-    lessons[0],
-);
+  practiceItems.find((item) => item.id === requested) ||
+  catalog.find((item) => item.id === requested);
+if (initialItem || !requested?.startsWith("material-")) await load(initialItem || lessons[0]);
+else {
+  busy(true);
+  renderLessons();
+  $("#execution-status").textContent = "Cargando el material del documento…";
+}
 
 function sourceLabel(pages, sections) {
   const citations = [];
@@ -823,9 +842,13 @@ function sourceLabel(pages, sections) {
 }
 
 async function renderPublishedMaterials() {
+  const restoreVersion = loadVersion;
+  const restoreMaterial = selected === null && requested?.startsWith("material-");
   const container = $("#published-materials");
   try {
     const materials = await fetchPublishedMaterials(apiBase);
+    if (restoreMaterial && loadVersion === restoreVersion)
+      await load(findMaterialResource(materials, requested) || lessons[0]);
     $("#published-count").textContent =
       `${materials.length} ${materials.length === 1 ? "material aprobado" : "materiales aprobados"}`;
     if (!materials.length) {
@@ -848,7 +871,7 @@ async function renderPublishedMaterials() {
           ${(material.exercises || [])
             .map(
               (item, index) => `
-            <section class="published-resource"><span class="resource-kind">EJERCICIO · ${esc(item.level || "Intermedio")}</span><h4>${esc(item.title)}</h4><p class="everyday-hint">${esc(item.everyday || "")}</p><p>${esc(item.statement || "")}</p><details><summary>Entrada, salida y solución comentada</summary><p><b>Entrada:</b> ${esc(item.input || "")}</p><p><b>Salida:</b> ${esc(item.output || "")}</p><ul>${(item.hints || []).map((hint) => `<li>${esc(hint)}</li>`).join("")}</ul><pre><code>${esc(item.solutionC || "")}</code></pre><p class="source-pages">${esc(sourceLabel(item.sourcePages, item.sourceSections))}</p></details><button class="secondary material-open" data-material="${esc(material.id)}" data-kind="exercise" data-index="${index}" type="button">Probar en el laboratorio</button></section>`,
+            <section class="published-resource"><span class="resource-kind">EJERCICIO · ${esc(item.level || "Intermedio")}</span><h4>${esc(item.title)}</h4><p class="everyday-hint">${esc(item.everyday || "")}</p><p>${esc(item.statement || "")}</p><details><summary>Entrada, salida y solución comentada</summary>${item.why ? `<p><b>Modelo y razonamiento:</b> ${esc(item.why)}</p>` : ""}${item.constraints?.length ? `<ul>${item.constraints.map((rule) => `<li>${esc(rule)}</li>`).join("")}</ul>` : ""}<p><b>Entrada:</b> ${esc(item.input || "")}</p><p><b>Salida:</b> ${esc(item.output || "")}</p><ul>${(item.hints || []).map((hint) => `<li>${esc(hint)}</li>`).join("")}</ul><pre><code>${esc(item.solutionC || "")}</code></pre><p class="source-pages">${esc(sourceLabel(item.sourcePages, item.sourceSections))}</p></details><button class="secondary material-open" data-material="${esc(material.id)}" data-kind="exercise" data-index="${index}" type="button">Probar en el laboratorio</button></section>`,
             )
             .join("")}
         </div>
@@ -867,6 +890,13 @@ async function renderPublishedMaterials() {
       });
     });
   } catch {
+    if (restoreMaterial && loadVersion === restoreVersion) {
+      busy(false);
+      $("#run").disabled = $("#verify").disabled = true;
+      $("#execution-status").textContent =
+        "No se pudo cargar el material. Recarga para reintentar o elige otra lección.";
+      $("#output").textContent = "La referencia se conserva en la URL para reintentar al recargar.";
+    }
     $("#published-count").textContent = "Aula pública";
     container.innerHTML =
       '<p class="empty">El catálogo de material docente no está disponible por ahora.</p>';

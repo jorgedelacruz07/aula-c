@@ -1,3 +1,5 @@
+import { finalWorkshopLessons } from "./final-workshop.js";
+
 export const lessons = [
   {
     id: "01-hola",
@@ -378,6 +380,7 @@ export const lessons = [
       },
     ],
   },
+  ...finalWorkshopLessons,
   {
     id: "10-recursion",
     title: "Recursión y pila de llamadas",

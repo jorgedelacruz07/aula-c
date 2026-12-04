@@ -40,6 +40,8 @@ Vite aplica las cabeceras COOP/COEP en local. El proyecto Firebase `aula-c-jorge
 
 ### Ingesta y publicación de documentos
 
+La UI captura referencias al formulario antes de los `await`; el evento DOM pierde `currentTarget` después del dispatch. La publicación fija el ID y el texto revisados, rechaza cambios de selección/edición mientras guarda, confirma la revisión y bloquea envíos duplicados. Un error al refrescar la lista después de publicar no se comunica como fallo de publicación. El borrador del taller final registra cobertura y se proyecta desde C canónico con `scripts/build-final-workshop.mjs`; este comando es offline y no publica.
+
 - `web/admin.html` autentica con Firebase Google Sign-In. El API verifica el ID token en cada ruta privada y vuelve a comprobar que `email_verified=true` y el correo exacto sea `jdelacruzp7@gmail.com`.
 - La administración local selecciona **Biblioteca principal** por defecto: Vite reenvía `/library-api/*` al API Cloud Run `/api/*`. Las llamadas conservan Authorization y el servicio verifica el ID token; Vite elimina Origin en este tramo servidor-a-servidor. No se copian documentos entre espacios ni se relaja la autorización.
 - **Pruebas locales** es una selección explícita en desarrollo: usa `/api` → API :5184 → prefijo `dev/` con TTL de 7 días. Al cambiar de biblioteca se limpia el documento seleccionado; el selector queda bloqueado durante solicitudes y se descartan respuestas de otra selección. En producción solo está disponible la biblioteca principal.

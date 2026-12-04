@@ -13,6 +13,7 @@ import topic11 from "./practice-content/11-memoria.js";
 import topic12 from "./practice-content/12-estructuras.js";
 import topic13 from "./practice-content/13-archivos.js";
 import topic14 from "./practice-content/14-listas.js";
+import { finalWorkshopPractices } from "./final-workshop.js";
 
 export const practices = [
   ...topic01,
@@ -24,6 +25,7 @@ export const practices = [
   ...topic07,
   ...topic08,
   ...topic09,
+  ...finalWorkshopPractices,
   ...topic10,
   ...topic11,
   ...topic12,
