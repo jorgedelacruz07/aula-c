@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
       content="Aprende a explicar C: teoría clara, programas comentados y un laboratorio que compila en tu navegador."
@@ -70,15 +70,43 @@
     <div class="page">
       <header class="topbar">
         <div class="topbar-left">
-          <span>Aula C <span class="muted">/</span> <strong>Guía de Programación</strong></span>
+          <a class="topbar-brand" href="#ruta"
+            ><span class="brand-mark" aria-hidden="true">C<span>;</span></span
+            ><span>Aula C</span></a
+          >
+          <span class="topbar-crumb"
+            >Aula C <span class="muted">/</span> <strong>Guía de Programación</strong></span
+          >
         </div>
         <div class="topbar-actions">
           <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema claro u oscuro">
             <span id="theme-icon">🌙</span> <span id="theme-text">Oscuro</span>
           </button>
-          <label class="teacher-toggle" id="teacher-toggle-label">
-            <input id="teacher-mode" type="checkbox" /> Modo docente
-          </label>
+          <div class="topbar-more">
+            <button
+              type="button"
+              id="topbar-more-btn"
+              class="topbar-more-btn"
+              aria-label="Más opciones"
+              aria-expanded="false"
+              aria-controls="topbar-menu"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="5" cy="12" r="1.8" />
+                <circle cx="12" cy="12" r="1.8" />
+                <circle cx="19" cy="12" r="1.8" />
+              </svg>
+            </button>
+            <div id="topbar-menu" class="topbar-menu">
+              <label class="teacher-toggle" id="teacher-toggle-label">
+                <input id="teacher-mode" type="checkbox" /> Modo docente
+              </label>
+              <a class="topbar-menu-link" href="/admin"
+                >Administración docente <span aria-hidden="true">↗</span></a
+              >
+              <a class="topbar-menu-link" href="/archivo">Archivo de mentoría PUCP</a>
+            </div>
+          </div>
         </div>
       </header>
       <main id="contenido">
@@ -491,6 +519,41 @@ Prueba a predecirla antes de ejecutar.</pre>
         </footer>
       </main>
     </div>
+    <nav class="dock" aria-label="Secciones de Aula C">
+      <a class="dock-link" href="#ruta" data-dock="ruta" aria-current="location"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="6" cy="18" r="2.2" />
+          <circle cx="18" cy="6" r="2.2" />
+          <path d="M8.2 18h6.3a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h6.3" /></svg
+        ><span>Ruta</span></a
+      >
+      <a class="dock-link" href="#laboratorio" data-dock="laboratorio"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4.5" width="18" height="15" rx="3" />
+          <path d="m7.5 10 2.5 2-2.5 2M12.5 15h4" /></svg
+        ><span>Lab C</span></a
+      >
+      <a class="dock-link" href="#biblioteca" data-dock="biblioteca"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6h11M9 12h11M9 18h11" />
+          <path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17" /></svg
+        ><span>Ejercicios</span></a
+      >
+      <a class="dock-link" href="#material-docente" data-dock="material-docente"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 6.5C10.3 5.2 7.8 4.5 4 4.5v13c3.8 0 6.3.7 8 2 1.7-1.3 4.2-2 8-2v-13c-3.8 0-6.3.7-8 2Z"
+          />
+          <path d="M12 6.5v13" /></svg
+        ><span>Material</span></a
+      >
+      <a class="dock-link" href="#referencias" data-dock="referencias"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9.5 12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18" /></svg
+        ><span>Fuentes</span></a
+      >
+    </nav>
+    <script type="module" src="/js/mobile-nav.js"></script>
     <script type="module" src="/js/aula.js"></script>
   </body>
 </html>
