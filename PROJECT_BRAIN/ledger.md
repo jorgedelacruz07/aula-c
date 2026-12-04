@@ -113,3 +113,10 @@
 - Dos módulos y seis prácticas nuevas:16 lecciones,48 prácticas,213 casos. Cobertura pp.1–9 de10; página10 fecha. Ocho programas y54 casos nuevos pasaron nativo yWASI.
 - Gate final `npm run quick` exit0,59/59 pruebas,213 casos de prácticas,52 del archivo ybuild. Revisión independiente por otro proveedor: hallazgo de fórmulas omitidas en proyección corregido y comprobado. Sin cambios API/auth/runner/deps/infra.
 - Documento original GCS y adjunto coinciden por SHA-256. La publicación del borrador revisado será acotada al nuevo documento y preservará las ocho fuentes anteriores; despliegue web pendiente al registrar esta entrada.
+
+## 2026-12-04 · RELEASE · Taller final y corrección admin publicados
+
+- Commit de implementación `4beef08` enviado a master. `npm run deploy -- --web-only` exit0; Hosting/Auth en producción con API existente.
+- El documento nuevo está revisado/publicado con2 lecciones,6 ejercicios y54 casos; snapshot previo privado y precondiciones de generación en las escrituras. Original PDF y otras8 fuentes intactas. Catálogo público:1 material,8 recursos; JSON coincide exactamente con la proyección canónica.
+- Producción:77 recursos (3HTML,10assets,64C) HTTP200 y SHA-256 iguales al build, cabeceras de aislamiento correctas, módulo/prácticas y fórmula del recurso documental visibles. URL de material restaurada en navegador con11 casos. API health200 y acceso administrativo anónimo401.
+- Validación: quick59/59, casos nativos y54/54 nuevos en WASI. Prueba del formulario en DOM real con respuestas API simuladas; no se probó inicio Google interactivo. Cierre documental posterior al despliegue.

@@ -1,5 +1,14 @@
 # Handoff · Aula C
 
+## Publicación completada · 2026-12-04
+
+- Código validado en `4beef08`, enviado a origin/master y desplegado con `npm run deploy -- --web-only` (Auth + Hosting). URL: <https://aula-c-jorge.web.app>. Sin cambios ni despliegue del API.
+- Documento nuevo curado y publicado: borrador privado actualizado a 2 lecciones/6 ejercicios y 54 casos, proyectado desde fuentes C canónicas con fórmulas, restricciones, símbolos y guía docente completos. Metadata `published`, 10 páginas; respaldo anterior bajo `.cache/final-workshop-backup/`. Escrituras protegidas con generaciones observadas; original PDF verificado sin cambios y ocho documentos anteriores intactos. Catálogo público: un material con ocho recursos.
+- Producción verificada en navegador: 77 recursos (3 HTML, 10 assets, 64 fuentes C de lecciones/prácticas) coinciden por SHA-256 con dist; COOP/COEP correctos. Nuevos módulos muestran sus páginas y prerrequisitos, con tres prácticas por lección. El documento publicado expone fórmulas y sus ocho recursos; URL directa a un ejercicio publicado se restaura con C completo y 11 casos en el integrador térmico.
+- API: health 200 con liveness `status: healthy`; administración anónima 401; catálogo público 200 con CORS esperado y JSON idéntico a la proyección revisada (2/6/54). La autenticación interactiva de Google no se inició en el preview; el formulario DOM sí se ejercitó con respuestas simuladas y currentTarget expirado.
+- Gate completo: 59/59 pruebas y build correctos; 213 casos de prácticas y 52 del archivo; ocho programas nuevos 54/54 casos en WASI real. Las páginas docentes 1–9 quedan cubiertas; la página 10 contiene solo la fecha. Las futuras cargas IA siguen siendo selecciones representativas y necesitan revisión.
+- Los identificadores de recursos publicados siguen ligados a su índice (comportamiento previo); reordenaciones futuras requieren considerar borradores/progreso anteriores. Este documento no tenía una publicación anterior.
+
 ## Taller final y administración · 2026-12-04 · validado para publicar
 
 - Solicitud expresa: corregir los errores de subida/publicación del PDF del taller final, incorporar todo su conocimiento y hacer commit/push a master y deploy tras validar.
