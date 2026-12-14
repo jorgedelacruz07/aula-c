@@ -18,7 +18,7 @@ function tap(path, options = {}) {
     querySelectorAll: () => [],
     addEventListener() {},
   };
-  const location = new URL("https://example.org/");
+  const location = new URL("https://example.org/?leccion=01-hola#laboratorio");
   location.assign = (url) => actions.push(url);
   const window = { matchMedia: () => ({ addEventListener() {} }) };
   runInNewContext(source, { document, window, location });

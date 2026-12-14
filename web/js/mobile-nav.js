@@ -42,7 +42,7 @@ if (moreButton && menu) {
     )
       return;
     event.preventDefault();
-    const currentPage = link.href === location.href;
+    const currentPage = link.pathname === location.pathname;
     if (!currentPage) location.assign(link.href);
     setMenu(false);
     if (currentPage) moreButton.focus();
