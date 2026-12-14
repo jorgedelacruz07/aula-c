@@ -1,5 +1,9 @@
 # Ledger · Aula C (antes C-Testing)
 
+## 2026-12-13 · Navegación móvil
+
+El menú inicia la navegación interna antes de cerrarse y devuelve el foco al botón si ya estás en esa página. Los clics modificados mantienen su comportamiento nativo. Las pruebas están en `scripts/mobile-nav.test.mjs`. Publicar con `npm run deploy -- --hosting-only` para conservar Auth y la API. La verificación en el Mini no incluye el modo instalado de iOS.
+
 ## 2026-11-14 · RELEASE · Master y producción actualizados
 
 - Autorización: el propietario pidió commit, push a master y despliegue a producción.

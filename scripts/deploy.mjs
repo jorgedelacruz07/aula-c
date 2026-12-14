@@ -6,8 +6,11 @@ const apiProject = "aula-c-knowledge-jorge";
 const apiRegion = "us-central1";
 const apiService = "aula-c-docs-api";
 const args = process.argv.slice(2);
-if (args.some((arg) => !["--api-only", "--web-only"].includes(arg)) || new Set(args).size > 1) {
-  throw new Error("Usa npm run deploy, npm run deploy -- --api-only o npm run deploy -- --web-only.");
+if (
+  args.some((arg) => !["--api-only", "--web-only", "--hosting-only"].includes(arg)) ||
+  new Set(args).size > 1
+) {
+  throw new Error("Usa npm run deploy, npm run deploy -- --api-only, --web-only o --hosting-only.");
 }
 
 function run(command, args, options = {}) {
@@ -22,7 +25,8 @@ if (tree.status !== 0 || tree.stdout.trim()) {
   throw new Error("Árbol de trabajo sucio: haz commit o stash antes de desplegar (no se crean tags -dirty).");
 }
 
-if (!args.includes("--web-only")) {
+const hostingOnly = args.includes("--hosting-only");
+if (!hostingOnly && !args.includes("--web-only")) {
   console.log("Publicando API de documentos en Cloud Run…");
   run("node", ["scripts/deploy-api.mjs"]);
 }
@@ -52,6 +56,11 @@ if (endpoint.status !== 0 || !/^https:\/\//.test(endpoint.stdout.trim())) {
 const apiUrl = `${endpoint.stdout.trim()}/api`;
 console.log(`Construyendo Aula C para ${apiUrl}…`);
 run("npm", ["run", "build"], { env: { ...process.env, VITE_AULA_API_URL: apiUrl } });
+if (hostingOnly) {
+  run("firebase", ["deploy", "--only", "hosting", "--project", firebaseProject]);
+  console.log(`Listo: https://${firebaseProject}.web.app`);
+  process.exit(0);
+}
 console.log(`Publicando configuración de acceso y sitio en ${firebaseProject}…`);
 run("firebase", ["deploy", "--only", "auth,hosting", "--project", firebaseProject]);
 

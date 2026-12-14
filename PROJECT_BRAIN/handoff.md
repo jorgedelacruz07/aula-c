@@ -1,5 +1,9 @@
 # Handoff · Aula C
 
+## 2026-12-13 · Navegación móvil
+
+El menú inicia la navegación interna antes de cerrarse y devuelve el foco al botón si ya estás en esa página. Los clics modificados mantienen su comportamiento nativo. Las pruebas están en `scripts/mobile-nav.test.mjs`. Publicar con `npm run deploy -- --hosting-only` para conservar Auth y la API. La verificación en el Mini no incluye el modo instalado de iOS.
+
 ## Publicación completada · 2026-12-04
 
 - Código validado en `4beef08`, enviado a origin/master y desplegado con `npm run deploy -- --web-only` (Auth + Hosting). URL: <https://aula-c-jorge.web.app>. Sin cambios ni despliegue del API.

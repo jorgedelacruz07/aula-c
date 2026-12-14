@@ -22,7 +22,30 @@ if (moreButton && menu) {
     moreButton.focus();
   });
   menu.addEventListener("click", (event) => {
-    if (event.target.closest("a, .topbar-menu-action")) setMenu(false);
+    const link = event.target.closest("a.topbar-menu-link");
+    if (!link) {
+      if (event.target.closest(".topbar-menu-action")) setMenu(false);
+      return;
+    }
+    // Keep modified clicks and new tabs native. In standalone WebKit, don't hide
+    // the tapped anchor before starting the same-window navigation.
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      link.target ||
+      link.hasAttribute("download") ||
+      link.origin !== location.origin
+    )
+      return;
+    event.preventDefault();
+    const currentPage = link.href === location.href;
+    if (!currentPage) location.assign(link.href);
+    setMenu(false);
+    if (currentPage) moreButton.focus();
   });
   window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
     if (event.matches) setMenu(false);
